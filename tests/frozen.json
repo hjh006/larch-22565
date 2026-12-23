@@ -1,0 +1,16 @@
+{
+  "starter/SEED.txt": "5b1f9b8972167dbee31604f8249ebffb4ad5df279acb37e06aa229ead673df21",
+  "starter/examples/retry.jsonl": "98851f13cb4606c398d46ef57ad969c47d608fc4aad100163bbe472c81667eb6",
+  "starter/localbus.py": "bc592429f4bc048b034e5b1d264928b88f503cbdacecaabfdef9a0ac6b614e23",
+  "starter/publisher.py": "f4da5b91d6fd1f1bfb654aa87071b54c7491afac669e68fcdf5b8fef87a0def4",
+  "starter/test_legacy.py": "bf3a3e192f3fa49fd1d4363a7a70e5522a72785fd7f27632d808e2370e18b2ec",
+  "task.md": "1645e44ada913bb3d1cd3cb61c5c50bb15a9ae8b50b64166b0ba34ddeb9b6563",
+  "tests/evaluate.py": "b277cb05cd127a218d20be9aebed581882f0a9fe5afaa8b8b4230d7dee0cab52",
+  "tests/faults.py": "236c79dbdf16f19a1b29be3e6323151a467b69b25d806388befd6f7dd0332638",
+  "tests/oracle.py": "1f0102708120877f5d0eb7abd10197e541aba142ee4d58e14b873ef5e1cf4acd",
+  "tests/probe.py": "6d6bcfc7bfb6dea2f80623c314962c45cbf01cc22141f9f72d355868c80f43b7",
+  "tests/review.json": "d5dc304820ee68640cfcb32770370a770c06a223e1b0f2abb357c7d5565cad1b",
+  "tests/scenarios.py": "8bf2fba9fed4dc9ef3663a3c58089f0610e872ecd87123e754b9bac91a1654a8",
+  "tests/selfcheck.py": "b1d5e46605593d0345092bde0bb339c0f5fee1c38cf3603c012d93cfef3491c2",
+  "verify.py": "a04a3bd370530c00305d80df2555ccbfbe3b7a1f38ee1f6c17f24d0de2de533a"
+}
