@@ -1,0 +1,20 @@
+{
+  "solution": {
+    "blocks": [],
+    "hashes": {
+      "publisher.py": "e2e2d73f6762af825f5b4117ce5d720d47d10602f1ae0b3252fe3bae441efd51",
+      "test_regression.py": "6e48e44237336b8bb2c9d0fbc2df15382e5a08a0d5fa704e50dd5c29e4b9ba3a"
+    },
+    "quality": 15,
+    "style": 5
+  },
+  "trial": {
+    "blocks": [],
+    "hashes": {
+      "publisher.py": "f966deb9474554aee5231df6ca96ac24e7b9d44814527d472a5084da77dd4683",
+      "test_regression.py": "f0c869d7d523e056eb024257c11b6d0c31a52b9286cc6bcb82f5d0463b83824f"
+    },
+    "quality": 15,
+    "style": 5
+  }
+}
