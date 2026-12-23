@@ -1,0 +1,154 @@
+--- a/publisher.py
++++ b/publisher.py
+@@ -1,53 +1,57 @@
+-"""Batch publisher for a local message transport."""
++"""Larch batch publisher. Transport slots are local to one attempt."""
+ from localbus import Dispatch, LocalBus, Receipt, Result
+ 
+ 
+ class Publisher:
++    """Map via the stable business key, never via a previous batch's slot.
++
++    Receive is amortized O(1); seal and retry each scan only the current
++    batch. Final delivery visits the original sequence once. Space is O(n).
++    """
++
+     def __init__(self, messages: tuple[tuple[str, str], ...], limit: int,
+                  bus: LocalBus) -> None:
+         self.messages = messages
+         self.limit = limit
+         self.bus = bus
+-        self.results: dict[int, Result] = {}
+-        self.responses: dict[int, str] = {}
+-        self._launch(range(len(messages)), 1)
+-
+-    def _launch(self, positions, attempt: int) -> None:
+-        self.attempt = attempt
+-        self.responses.clear()
+-        self.batch = tuple(Dispatch(attempt, i, *self.messages[pos])
+-                           for i, pos in enumerate(positions))
++        self._final: dict[str, Result] = {}
++        self._answers: dict[int, str] = {}
++        self.batch = tuple(Dispatch(1, i, key, data)
++                           for i, (key, data) in enumerate(messages))
+ 
+     @property
+     def retry(self) -> tuple[str, ...]:
+-        if self.attempt >= self.limit:
+-            return ()
+         return tuple(item.key for item in self.batch
+-                     if self.responses.get(item.slot) == "retry")
++                     if item.attempt < self.limit
++                     and self._answers.get(item.slot) == "retry")
+ 
+     def receive(self, ack: Receipt) -> None:
+-        i = ack.slot
+-        if i < 0 or i >= len(self.batch) or i in self.responses:
++        if not 0 <= ack.slot < len(self.batch):
+             return
+-        item = self.batch[i]
+-        if item.key != ack.key:
++        item = self.batch[ack.slot]
++        if (ack.attempt != item.attempt or ack.key != item.key
++                or ack.slot in self._answers):
+             return
+-        self.responses[i] = ack.status
++        self._answers[ack.slot] = ack.status
+         if ack.status == "ok":
+             self.bus.persist(item)
+ 
+     def seal(self) -> None:
+         if not self.batch:
+             return
+-        pending = []
++        # Stable filtering preserves original order even across sparse retries.
++        next_batch: list[Dispatch] = []
+         for item in self.batch:
+-            status = self.responses.get(item.slot, "retry")
+-            if status == "retry" and self.attempt < self.limit:
+-                pending.append(item.slot)
+-                continue
+-            final = "exhausted" if status == "retry" else status
+-            self.results[item.slot] = Result(item.key, final, self.attempt)
+-        self._launch(pending, self.attempt + 1)
+-        if not pending:
+-            for pos in sorted(self.results):
+-                self.bus.complete(self.results[pos])
++            status = self._answers.get(item.slot, "retry")
++            if status == "retry" and item.attempt < self.limit:
++                next_batch.append(Dispatch(item.attempt + 1, len(next_batch),
++                                           item.key, item.payload))
++            else:
++                outcome = "exhausted" if status == "retry" else status
++                self._final[item.key] = Result(item.key, outcome, item.attempt)
++
++        self._answers.clear()
++        self.batch = tuple(next_batch)
++        if not self.batch:
++            for key, _ in self.messages:
++                self.bus.complete(self._final[key])
+--- /dev/null
++++ b/test_regression.py
+@@ -0,0 +1,62 @@
++import unittest
++
++from localbus import Dispatch, LocalBus, Receipt, Result
++from publisher import Publisher
++
++
++class Regression(unittest.TestCase):
++    def setUp(self):
++        self.bus = LocalBus()
++        self.sender = Publisher((("z", "x"), ("a", "x"), ("q", "")), 3, self.bus)
++
++    def ack(self, attempt, slot, key, status):
++        self.sender.receive(Receipt(attempt, slot, key, status))
++
++    def test_middle_retries_without_overwrite(self):
++        self.ack(1, 2, "q", "ok")
++        self.ack(1, 1, "a", "retry")
++        self.ack(1, 0, "z", "ok")
++        self.assertEqual(self.sender.retry, ("a",))
++        self.sender.seal()
++        self.assertEqual(self.sender.batch, (Dispatch(2, 0, "a", "x"),))
++        self.ack(2, 0, "a", "ok")
++        self.ack(2, 0, "a", "ok")
++        self.assertEqual(self.bus.callbacks, [])
++        self.sender.seal()
++        self.sender.seal()
++        self.assertEqual(self.bus.commits, [
++            Dispatch(1, 2, "q", ""), Dispatch(1, 0, "z", "x"),
++            Dispatch(2, 0, "a", "x")])
++        self.assertEqual(self.bus.callbacks, [
++            Result("z", "ok", 1), Result("a", "ok", 2), Result("q", "ok", 1)])
++
++    def test_stale_same_key_and_slot_cannot_persist(self):
++        self.ack(1, 1, "a", "fatal")
++        self.ack(1, 0, "z", "retry")
++        self.sender.seal()
++        self.ack(1, 0, "z", "ok")
++        self.ack(3, 0, "z", "ok")
++        self.ack(2, 0, "q", "ok")
++        self.ack(2, -1, "q", "ok")
++        self.assertEqual(self.bus.commits, [])
++        self.ack(2, 1, "q", "retry")
++        self.ack(2, 0, "z", "retry")
++        self.assertEqual(self.sender.retry, ("z", "q"))
++        self.sender.seal()
++        self.ack(3, 0, "z", "retry")
++        self.assertEqual(self.sender.retry, ())
++        self.sender.seal()
++        self.assertEqual(self.bus.callbacks, [
++            Result("z", "exhausted", 3), Result("a", "fatal", 1),
++            Result("q", "exhausted", 3)])
++
++    def test_empty_and_post_close(self):
++        sender = Publisher((), 1, self.bus)
++        sender.seal()
++        sender.receive(Receipt(1, 0, "ignored", "ok"))
++        self.assertEqual((sender.retry, sender.batch), ((), ()))
++        self.assertEqual((self.bus.callbacks, self.bus.commits), ([], []))
++
++
++if __name__ == "__main__":
++    unittest.main()
