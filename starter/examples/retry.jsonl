@@ -1,0 +1,1 @@
+{"messages":[["A","aa"],["B","bb"],["C","cc"]],"limit":2,"events":[[1,2,"C","ok"],[1,1,"B","retry"],[1,0,"A","ok"],"seal",[2,0,"B","ok"],"seal"]}
