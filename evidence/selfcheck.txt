@@ -1,0 +1,10 @@
+test_api_probe_sees_bypassed_persist (__main__.Controls.test_api_probe_sees_bypassed_persist) ... ok
+test_early_cut_has_no_callback (__main__.Controls.test_early_cut_has_no_callback) ... ok
+test_malformed_submission_cannot_pass (__main__.Controls.test_malformed_submission_cannot_pass) ... ok
+test_scope_edit (__main__.Controls.test_scope_edit) ... ok
+test_starting_bug_and_stale_are_independent (__main__.Controls.test_starting_bug_and_stale_are_independent) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.328s
+
+OK

@@ -1,0 +1,15 @@
+# Linux shell. Start in a fresh root. Outputs are combined streams.
+# The middle/starter command deliberately returns 1. Do not abort there.
+uname -srm > evidence/system.txt 2>&1
+python3 -VV > evidence/python.txt 2>&1
+(cd starter && python3 -B -m unittest discover -v) > evidence/legacy.txt 2>&1
+(cd starter && python3 -B localbus.py < examples/retry.jsonl) > evidence/initial.jsonl 2>&1
+python3 materialize.py solution demo-solution > evidence/solution-copy.txt 2>&1
+(cd demo-solution && python3 -B -m unittest discover -v) > evidence/solution-tests.txt 2>&1
+(cd demo-solution && python3 -B localbus.py < examples/retry.jsonl) > evidence/solution-sample.jsonl 2>&1
+python3 materialize.py trial demo-trial > evidence/trial-copy.txt 2>&1
+(cd demo-trial && python3 -B -m unittest discover -v) > evidence/trial-tests.txt 2>&1
+(cd demo-trial && python3 -B localbus.py < examples/retry.jsonl) > evidence/trial-sample.jsonl 2>&1
+python3 -B tests/selfcheck.py > evidence/selfcheck.txt 2>&1
+python3 verify.py --case middle --impl starter --out failure > evidence/failure.txt 2>&1
+python3 verify.py --all > evidence/all.txt 2>&1

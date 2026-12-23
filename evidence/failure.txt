@@ -1,0 +1,5 @@
+frozen=14 anchors=7
+cases=1 observations=7
+starter: 0/1 first=middle/6/callbacks points=- blocks=missing-callback
+{"actual":[{"attempt":2,"key":"B","status":"ok"},{"attempt":1,"key":"C","status":"ok"}],"event":"seal","expected":[{"attempt":1,"key":"A","status":"ok"},{"attempt":2,"key":"B","status":"ok"},{"attempt":1,"key":"C","status":"ok"}],"field":"callbacks","step":6}
+written=report.json,acks.csv exit=1

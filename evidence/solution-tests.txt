@@ -1,0 +1,10 @@
+test_commit_order_is_not_callback_order (test_legacy.Legacy.test_commit_order_is_not_callback_order) ... ok
+test_single_retry_timeout (test_legacy.Legacy.test_single_retry_timeout) ... ok
+test_empty_and_post_close (test_regression.Regression.test_empty_and_post_close) ... ok
+test_middle_retries_without_overwrite (test_regression.Regression.test_middle_retries_without_overwrite) ... ok
+test_stale_same_key_and_slot_cannot_persist (test_regression.Regression.test_stale_same_key_and_slot_cannot_persist) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK

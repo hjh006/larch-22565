@@ -1,0 +1,15 @@
+frozen=14 anchors=7
+cases=246 observations=2421
+starter: 100/246 first=middle/6/callbacks points=25 blocks=duplicate-callback,duplicate-persist,false-success,invalid-persist,missing-callback
+solution: 246/246 first=- points=100 blocks=-
+trial: 246/246 first=- points=100 blocks=-
+stale: 176/246 first=same-slot-late/3/commits points=50 blocks=false-success,invalid-persist,missing-callback,regression-failure
+duplicate: 183/246 first=sticky-first/2/commits points=50 blocks=duplicate-persist,false-success,invalid-persist,missing-callback,regression-failure
+wrong-key: 200/246 first=foreign/5/commits points=50 blocks=false-success,invalid-persist,regression-failure
+swapped-write: 78/246 first=middle/1/commits points=20 blocks=duplicate-persist,invalid-persist,legacy-failure,regression-failure
+false-success: 203/246 first=last-retry/3/callbacks points=45 blocks=false-success,legacy-failure,regression-failure
+lost-callback: 20/246 first=middle/6/callbacks points=5 blocks=missing-callback,legacy-failure,regression-failure
+last-retry: 208/246 first=last-retry/2/retry points=50 blocks=regression-failure
+reordered: 166/246 first=cascading/5/batch points=38 blocks=false-success,invalid-persist,missing-callback,regression-failure
+payload-key: 32/246 first=cascading/11/callbacks points=10 blocks=duplicate-callback,missing-callback,regression-failure
+written=report.json,acks.csv exit=0

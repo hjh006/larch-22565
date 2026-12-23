@@ -1,0 +1,119 @@
+[
+  {
+    "start_utc": "2026-12-23T13:57:15.430+00:00",
+    "finish_utc": "2026-12-23T13:57:15.431+00:00",
+    "duration_s": 0.0014,
+    "cwd": ".",
+    "command": "uname -srm",
+    "raw": "evidence/system.txt",
+    "exit": 0
+  },
+  {
+    "start_utc": "2026-12-23T13:57:15.431+00:00",
+    "finish_utc": "2026-12-23T13:57:15.433+00:00",
+    "duration_s": 0.0015,
+    "cwd": ".",
+    "command": "python3 -VV",
+    "raw": "evidence/python.txt",
+    "exit": 0
+  },
+  {
+    "start_utc": "2026-12-23T13:57:15.433+00:00",
+    "finish_utc": "2026-12-23T13:57:15.515+00:00",
+    "duration_s": 0.0821,
+    "cwd": "starter",
+    "command": "python3 -B -m unittest discover -v",
+    "raw": "evidence/legacy.txt",
+    "exit": 0
+  },
+  {
+    "start_utc": "2026-12-23T13:57:15.515+00:00",
+    "finish_utc": "2026-12-23T13:57:15.550+00:00",
+    "duration_s": 0.0345,
+    "cwd": "starter",
+    "command": "python3 -B localbus.py < examples/retry.jsonl",
+    "raw": "evidence/initial.jsonl",
+    "exit": 0
+  },
+  {
+    "start_utc": "2026-12-23T13:57:15.550+00:00",
+    "finish_utc": "2026-12-23T13:57:15.579+00:00",
+    "duration_s": 0.0288,
+    "cwd": ".",
+    "command": "python3 materialize.py solution demo-solution",
+    "raw": "evidence/solution-copy.txt",
+    "exit": 0
+  },
+  {
+    "start_utc": "2026-12-23T13:57:15.579+00:00",
+    "finish_utc": "2026-12-23T13:57:15.641+00:00",
+    "duration_s": 0.0618,
+    "cwd": "demo-solution",
+    "command": "python3 -B -m unittest discover -v",
+    "raw": "evidence/solution-tests.txt",
+    "exit": 0
+  },
+  {
+    "start_utc": "2026-12-23T13:57:15.641+00:00",
+    "finish_utc": "2026-12-23T13:57:15.686+00:00",
+    "duration_s": 0.0441,
+    "cwd": "demo-solution",
+    "command": "python3 -B localbus.py < examples/retry.jsonl",
+    "raw": "evidence/solution-sample.jsonl",
+    "exit": 0
+  },
+  {
+    "start_utc": "2026-12-23T13:57:15.686+00:00",
+    "finish_utc": "2026-12-23T13:57:15.715+00:00",
+    "duration_s": 0.0291,
+    "cwd": ".",
+    "command": "python3 materialize.py trial demo-trial",
+    "raw": "evidence/trial-copy.txt",
+    "exit": 0
+  },
+  {
+    "start_utc": "2026-12-23T13:57:15.715+00:00",
+    "finish_utc": "2026-12-23T13:57:15.763+00:00",
+    "duration_s": 0.0477,
+    "cwd": "demo-trial",
+    "command": "python3 -B -m unittest discover -v",
+    "raw": "evidence/trial-tests.txt",
+    "exit": 0
+  },
+  {
+    "start_utc": "2026-12-23T13:57:15.763+00:00",
+    "finish_utc": "2026-12-23T13:57:15.804+00:00",
+    "duration_s": 0.0411,
+    "cwd": "demo-trial",
+    "command": "python3 -B localbus.py < examples/retry.jsonl",
+    "raw": "evidence/trial-sample.jsonl",
+    "exit": 0
+  },
+  {
+    "start_utc": "2026-12-23T13:57:15.804+00:00",
+    "finish_utc": "2026-12-23T13:57:16.196+00:00",
+    "duration_s": 0.3914,
+    "cwd": ".",
+    "command": "python3 -B tests/selfcheck.py",
+    "raw": "evidence/selfcheck.txt",
+    "exit": 0
+  },
+  {
+    "start_utc": "2026-12-23T13:57:16.196+00:00",
+    "finish_utc": "2026-12-23T13:57:16.318+00:00",
+    "duration_s": 0.1218,
+    "cwd": ".",
+    "command": "python3 verify.py --case middle --impl starter --out failure",
+    "raw": "evidence/failure.txt",
+    "exit": 1
+  },
+  {
+    "start_utc": "2026-12-23T13:57:16.318+00:00",
+    "finish_utc": "2026-12-23T13:57:28.080+00:00",
+    "duration_s": 11.7622,
+    "cwd": ".",
+    "command": "python3 verify.py --all",
+    "raw": "evidence/all.txt",
+    "exit": 0
+  }
+]
